@@ -1,3 +1,4 @@
+// program to convert decimal to binary using stack STL
 #include<bits/stdc++.h>
 using namespace std; 
 int main(){
