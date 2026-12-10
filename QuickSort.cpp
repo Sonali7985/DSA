@@ -138,13 +138,15 @@ int Randomized(vector<int>&A,int low,int high){
     return j;
     
 }
-void QuickSort(vector<int>&A, int low, int high){
+
+    void QuickSort(vector<int>&A, int low, int high){
     if(low<high){
-       int j=Partition(A,low,high);
+       int j=Randomized(A,low,high);
         QuickSort(A,low,j-1);
         QuickSort(A,j+1,high);
     }
 }
+
 
 int main(){
     vector<int>Arr;
