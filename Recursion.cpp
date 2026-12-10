@@ -131,7 +131,7 @@
 
 
 
-
+// decimal to binary
 
 
 #include<bits/stdc++.h>
