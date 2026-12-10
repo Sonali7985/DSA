@@ -38,3 +38,4 @@ int main(){
     //   runtime polymorphism
     delete b; // This will call the destructor of Derived class first and then Base class destructor    
 }
+// This is an example of runtime polymorphism using virtual functions
