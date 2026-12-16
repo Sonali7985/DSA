@@ -90,6 +90,12 @@ void HeapSort(vector<int>A,int n){
         MaxHeapify(A,0,j-1);
     }
 }
+int deleteHeap(vector<int>A,int n){
+    int x=A[0];
+    A[0]=A[n-1];
+    MaxHeapify(A,0,n-1);
+    return x;
+}
 int main(){
     vector<int>arr;
     arr.push_back(100);
@@ -109,5 +115,16 @@ int main(){
     //     cout<<arr[i]<<" ";
     // }
     // cout<<endl;
+BuildMaxHeap(arr,arr.size());
+int n=arr.size();
+cout<<deleteHeap(arr,n)<<endl;
+n=n-1;
+cout<<deleteHeap(arr,n)<<endl;
+n=n-1;
 
+    HeapSort(arr,arr.size());
+    for(int i=0;i<arr.size();i++){
+        cout<<arr[i]<<" ";
+    }
+    cout<<endl;
 }
