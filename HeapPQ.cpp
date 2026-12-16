@@ -96,6 +96,15 @@ int deleteHeap(vector<int>A,int n){
     MaxHeapify(A,0,n-1);
     return x;
 }
+void insertHeap(vector<int>A,int n,int x){
+A.push_back(x);
+int i;
+    while(i>0 && A[i]>A[(i-2)/2]){
+        swap(A[i],A[(i-2)/2]);
+        i=(i-2)/2;
+    }
+    
+}
 int main(){
     vector<int>arr;
     arr.push_back(100);
@@ -122,6 +131,10 @@ n=n-1;
 cout<<deleteHeap(arr,n)<<endl;
 n=n-1;
 
+insertHeap(arr,n,500);
+n=n+1;
+insertHeap(arr,n,600);
+n=n+1;
     HeapSort(arr,arr.size());
     for(int i=0;i<arr.size();i++){
         cout<<arr[i]<<" ";
