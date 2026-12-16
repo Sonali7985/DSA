@@ -1,13 +1,13 @@
 #include<bits/stdc++.h>
 using namespace std;
-void MaxHeapify(vector<int>&A,int i,int n){
+void MinHeapify(vector<int>&A,int i,int n){
     while(2*i+1<n){
         int M=2*i+1;
         if(M+1<n){
-            if(A[M+1]>A[M])
+            if(A[M+1]<A[M])
              M=M+1;
         }
-        if(A[M]>A[i]){
+        if(A[M]<A[i]){
            swap(A[M],A[i]);
           i=M; 
         }
@@ -22,19 +22,19 @@ void HeapSort(vector<int>&A,int n){
     BuildMinHeap(A,n);
     for(int j=n;j>=2;j--){
         swap(A[0],A[j-1]);
-        MaxHeapify(A,0,j-1);
+        MinHeapify(A,0,j-1);
     }
 }
 int DeleteHeap(vector<int>&A,int n){
     int x=A[0];
     swap(A[0],A[n-1]);
-    MaxHeapify(A,0,n-1);
+    MinHeapify(A,0,n-1);
     return x;
 }
 void InsertHeap(vector<int>&A,int N, int x){
 A.push_back(x);
 int i=N;
-while( i!=0 && A[i]>A[(i-1)/2]){
+while( i!=0 && A[i]<A[(i-1)/2]){
     swap(A[i],A[(i-1)/2]);
     i=(i-1)/2;
 }
@@ -42,7 +42,7 @@ while( i!=0 && A[i]>A[(i-1)/2]){
 void BuildMinHeap(vector<int>&A,int n){
 
     for(int i=(n-2)/2;i>=0;i--)
-    MaxHeapify(A,i,n);
+    MinHeapify(A,i,n);
 }
 int main(){
     vector<int>arr;
