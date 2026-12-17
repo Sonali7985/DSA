@@ -2,21 +2,41 @@
 #include<algorithm>
 #include<vector>
 using namespace std;
+// cmp is a comparator function which is used to sort the array in ascending or descending order
+// if we want to sort in ascending order then we can write cmp function as follows
+// static bool cmp(int x,int y){
+//     if(x<y)
+//       return true;
+//     else
+//       return false;
+// }
+
+//  if we want to sort in descending order then we can write cmp function as follows
+// static bool cmp(int x,int y){
+//     if(x<y)
+//       return false;
+//     else
+//       return true;
+// }
+// if we want for negative and for absolute value
+
 static bool cmp(int x,int y){
-    if(x<y)
+    if(abs(x)<abs(y))
       return true;
     else
       return false;
 }
 int main(){
 vector<int>v;
-v.push_back(100);
-v.push_back(10);
-v.push_back(25);
 v.push_back(20);
-v.push_back(30);
-v.push_back(40);
+v.push_back(-10);
+v.push_back(5);
+v.push_back(6);
+v.push_back(-2);
+v.push_back(3);
+v.push_back(-100);
 v.push_back(50);
+v.push_back(156);
 sort(v.begin(),v.end(),cmp);
 for(auto i:v)
    cout<<i<<" ";
