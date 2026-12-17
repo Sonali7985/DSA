@@ -37,8 +37,18 @@
 using namespace std;
 static bool cmp(pair<int,int>x,pair<int,int>y){
 
-        return x.second<y.second;
-    
+       if(x.second<y.second){
+        return true;
+       }
+       else{
+        if(x.second>y.second){
+            return false;
+        }
+        else{
+            return x.first<y.first; 
+        }
+       }
+       
 }
 int main(){
     vector<pair<int,int>>vp;
@@ -48,6 +58,8 @@ int main(){
     vp.push_back({6,5});
     vp.push_back({2,1});
     vp.push_back({1,2});
+    vp.push_back({2,3});
+    vp.push_back({1,3});
     vp.push_back({2,4});
     vp.push_back({1000,100});
     
