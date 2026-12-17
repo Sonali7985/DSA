@@ -13,5 +13,5 @@ v.push_back(40);
 v.push_back(50);
 sort(v.begin(),v.end());
 for(auto i:v)
-cout<<i<<" ";
+   cout<<i<<" ";
 }
