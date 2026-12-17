@@ -35,6 +35,11 @@
 
 #include<bits/stdc++.h>
 using namespace std;
+static bool cmp(pair<int,int>x,pair<int,int>y){
+
+        return x.second<y.second;
+    
+}
 int main(){
     vector<pair<int,int>>vp;
     vp.push_back({10,20});
@@ -45,10 +50,21 @@ int main(){
     vp.push_back({1,2});
     vp.push_back({2,4});
     vp.push_back({1000,100});
-    sort(vp.begin(),vp.end());
+    
+
+    // compare using first element of pair
+    // sort(vp.begin(),vp.end());
+    // for(int i=0;i<vp.size();i++){
+    //     pair<int,int>p;
+    //     p=vp[i];
+    //     cout<<p.first<<" "<<p.second<<endl;
+    // }
+    // compare using second element of pair
+   sort(vp.begin(),vp.end(),cmp);
     for(int i=0;i<vp.size();i++){
         pair<int,int>p;
         p=vp[i];
         cout<<p.first<<" "<<p.second<<endl;
     }
+
 }
