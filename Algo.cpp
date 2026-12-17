@@ -27,7 +27,7 @@ using namespace std;
 //       return false;
 // }
 
-
+// 
 //  if we want even numbers in descending order and odd numbers in ascending order then we can write cmp function as follows
 static bool cmp(int x,int y){
     if(x%2==0 &&y%2==0)   return x>y;
@@ -49,7 +49,11 @@ v.push_back(50);
 v.push_back(209);
 
 v.push_back(156);
-sort(v.begin(),v.end(),cmp);
-for(auto i:v)
-   cout<<i<<" ";
+
+ sort(v.begin(),v.end(),cmp);
+// for(auto i:v)
+//    cout<<i<<" ";
+//  sort(v.begin(),v.begin()+i-1),cmp);
+// sort(v.begin()+i,v.end());
+
 }
