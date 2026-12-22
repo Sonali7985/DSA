@@ -42,13 +42,60 @@ int main(){
     //     cout<<endl;
     // }
 
+// by default vector is initialized with 0
+    // vector<vector<int>>vv(10,vector<int>(5));
+    // for(int i=0;i<5;i++){
+    //     for(int j=0;j<vv[i].size();j++){
+    //         cout<<vv[i][j]<<" ";
+    //     }
+    //     cout<<endl;
+    // }
 
-    vector<vector<int>>vv(10,vector<int>(5));
-    for(int i=0;i<5;i++){
-        for(int j=0;j<vv[i].size();j++){
-            cout<<vv[i][j]<<" ";
+    // here we are initializing vector with 2
+    //  vector<vector<int>>vv(10,vector<int>(5,2));
+    // for(int i=0;i<5;i++){
+    //     for(int j=0;j<vv[i].size();j++){
+    //         cout<<vv[i][j]<<" ";
+    //     }
+    //     cout<<endl;
+    // }
+
+    int N,E;
+    cin>>N>>E;
+    vector<vector<int>>AdjList(N);
+    for(int i=1;i<=E;i++){
+        int a,b;
+        cin>>a>>b;
+        // undirected graph
+        AdjList[a].push_back(b);   
+        AdjList[b].push_back(a);
+    }
+    for(int i=0;i<N;i++){
+        cout<<i<<":";
+        for(int j=0;j<AdjList[i].size();j++){
+            cout<<AdjList[i][j]<<" ";
         }
+        
         cout<<endl;
     }
+
+    // BFS
+    queue<int>q;
+    vector<int>status(N,0);
+    q.push(0);
+    status[0]=1;
+    while(!q.empty()){
+        int x=q.front();
+        q.pop();
+        cout<<x<<",";
+        for(int j=0;j<AdjList[x].size();j++){
+            int y=AdjList[x][j];
+            if(status[y]==0){
+                status[y]=1;
+                q.push(y);
+            }
+        }
+    }
+
 
 }
